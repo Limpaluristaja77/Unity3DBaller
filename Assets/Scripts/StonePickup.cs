@@ -1,34 +1,40 @@
 using UnityEngine;
-using TMPro;
+using UnityEngine.UI;
 
 public class StonePickup : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI messageUI;
-    [SerializeField] private string message = "You found your pet rock!";
+    [SerializeField] private GameObject winMessageUI;
+    [SerializeField] private float messageHideDelay = 4f;  // time before hiding message
+    private Rigidbody rb;
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Stone"))
         {
-            ShowMessage();
-            Destroy(gameObject);
+            ShowWinMessage();
         }
     }
 
-    private void ShowMessage()
+    private void ShowWinMessage()
     {
-        if (messageUI != null)
+        if (winMessageUI == null)
         {
-            messageUI.text = message;
-            messageUI.gameObject.SetActive(true);
-            CancelInvoke(nameof(HideMessage));
-            Invoke(nameof(HideMessage), 3f); 
+            return;
         }
+
+        winMessageUI.SetActive(true);
+
+        Invoke(nameof(HideMessage), messageHideDelay);
     }
 
     private void HideMessage()
     {
-        if (messageUI != null)
-            messageUI.gameObject.SetActive(false);
+        if (winMessageUI != null)
+            winMessageUI.SetActive(false);
     }
 }
